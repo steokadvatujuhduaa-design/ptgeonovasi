@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT GEONOVASI | Drone Mapping & Geospatial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0052cc;
+            --secondary: #00d4ff;
+            --dark: #0f1419;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--light);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h1 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO ===== */
+        header {
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.85), rgba(0, 102, 255, 0.1)),
+                        url("https://images.unsplash.com/photo-1508614999368-9260051292e5?w=1200&h=600&fit=crop");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 140px 6%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 102, 255, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h2 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            animation: slideInUp 0.8s ease;
+        }
+
+        header p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 35px;
+            color: #e2e8f0;
+            animation: slideInUp 0.8s ease 0.2s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            animation: slideInUp 0.8s ease 0.4s backwards;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 102, 255, 0.4);
+            border-color: var(--secondary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            padding: 80px 6%;
+            background-color: white;
+            margin-bottom: 0;
+        }
+
+        section:nth-child(odd) {
+            background-color: var(--light);
+        }
+
+        section h3 {
+            font-size: 40px;
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        section h3 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about p {
+            font-size: 16px;
+            color: #475569;
+            max-width: 100%;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .feature-item i {
+            color: var(--success);
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-item p {
+            margin: 0;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 255, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 40px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay i {
+            opacity: 1;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 255, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .card h4 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* ===== PORTFOLIO SHOWCASE ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 255, 0.1));
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-card:hover .portfolio-image img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-content {
+            padding: 25px;
+        }
+
+        .portfolio-content h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .portfolio-content p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-item-content p {
+            margin: 0 0 5px 0;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .contact-item-content span {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 6%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-section h5 {
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 80px 6%;
+            }
+
+            header h2 {
+                font-size: 36px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                display: block;
+                margin-top: 15px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            section h3 {
+                font-size: 28px;
+            }
+
+            .about-content,
+            .contact-wrapper,
+            .footer-bottom {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services,
+            .gallery,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1><i class="fas fa-map"></i> GEONOVASI</h1>
+    <ul>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#contact">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+    <h2>Solusi Pemetaan Drone Profesional</h2>
+    <p>
+        Teknologi drone UAV terdepan untuk survey presisi, perencanaan strategis, 
+        dan monitoring proyek dengan hasil yang akurat dan efisien.
+    </p>
+    <a href="#contact" class="btn">Mulai Konsultasi</a>
+    <a href="#services" class="btn btn-secondary">Pelajari Layanan</a>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h3>Tentang <span>PT GEONOVASI</span></h3>
+    <div class="about-content">
+        <div>
+            <p>
+                <strong>PT GEONOVASI</strong> adalah perusahaan terdepan dalam jasa pemetaan 
+                dan pengolahan data geospasial dengan fokus pada teknologi drone (UAV) terkini.
+            </p>
+            <p>
+                Kami menghadirkan solusi pemetaan yang cepat, presisi, dan cost-effective 
+                untuk berbagai kebutuhan proyek infrastruktur, pertambangan, kehutanan, 
+                dan pengembangan wilayah.
+            </p>
+            <div class="about-features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p><strong>Akurasi Tinggi</strong> dengan teknologi drone profesional terbaru</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p><strong>Tim Profesional</strong> berpengalaman di bidang geospatial</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p><strong>Pengiriman Cepat</strong> dengan hasil berkualitas tinggi</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p><strong>Harga Kompetitif</strong> tanpa mengurangi kualitas</p>
+                </div>
+            </div>
+        </div>
+        <div class="about-image">
+            <img src="https://i.ibb.co.com/23CvXsdF/about-company-jpg.png" alt="PT GEONOVASI - Tim Profesional">
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery">
+    <h3>Galeri <span>Proyek Kami</span></h3>
+    <div class="gallery">
+        <!-- Gallery Item 1 - Drone Photography -->
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/JWVgHCqs/project-3-jpg.jpg" alt="Fotografi Udara Drone">
+            <div class="gallery-overlay">
+                <i class="fas fa-magnifying-glass-plus"></i>
+            </div>
+        </div>
+
+        <!-- Gallery Item 2 - Landscape Mapping -->
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/mF4vYPgn/project-5-jpg.jpg" alt="Pemetaan Landscape">
+            <div class="gallery-overlay">
+                <i class="fas fa-magnifying-glass-plus"></i>
+            </div>
+        </div>
+
+        <!-- Gallery Item 3 - Aerial View City -->
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/4w2yB0pK/project-6-jpg.jpg" alt="project-6-jpg" alt="Pemetaan Kota Udara">
+            <div class="gallery-overlay">
+                <i class="fas fa-magnifying-glass-plus"></i>
+            </div>
+        </div>
+
+        <!-- Gallery Item 4 - Mountain Terrain -->
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/QW6qDyM/project-2-jpg.jpg" alt="Survey Terrain Gunung">
+            <div class="gallery-overlay">
+                <i class="fas fa-magnifying-glass-plus"></i>
+            </div>
+        </div>
+
+        <!-- Gallery Item 5 - Construction Site -->
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/MkvJj5v5/project-7-jpg.jpg" alt="Monitoring Konstruksi">
+            <div class="gallery-overlay">
+                <i class="fas fa-magnifying-glass-plus"></i>
+            </div>
+        </div>
+
+        <!-- Gallery Item 6 - Forest Monitoring -->
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/dJ0K2TzS/project-1-jpg.jpg" alt="Monitoring Hutan">
+            <div class="gallery-overlay">
+                <i class="fas fa-magnifying-glass-plus"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO SHOWCASE -->
+<section id="portfolio">
+    <h3>Portofolio <span>Pilihan</span></h3>
+    <div class="portfolio-grid">
+        <!-- PORTFOLIO ITEM 1 -->
+        <div class="portfolio-card">
+            <div class="portfolio-image">
+                <img src="https://i.ibb.co.com/MkKy18Zm/portfolio-1-jpg.png" alt="Pemetaan Pertambangan">
+            </div>
+            <div class="portfolio-content">
+                <h4>🏭 Pemetaan Area Pertambangan</h4>
+                <p>Survey drone untuk estimasi volume dan monitoring pertambangan batu bara di Kalimantan dengan akurasi tinggi.</p>
+            </div>
+        </div>
+
+        <!-- PORTFOLIO ITEM 2 -->
+        <div class="portfolio-card">
+            <div class="portfolio-image">
+                <img src="https://i.ibb.co.com/5ghFDNSB/portfolio-2-png.jpg" alt="Pemetaan Infrastruktur">
+            </div>
+            <div class="portfolio-content">
+                <h4>🛣️ Pemetaan Infrastruktur Jalan</h4>
+                <p>Dokumentasi udara dan pemetaan detail jalan tol untuk perencanaan dan monitoring proyek pembangunan.</p>
+            </div>
+        </div>
+
+        <!-- PORTFOLIO ITEM 3 -->
+        <div class="portfolio-card">
+            <div class="portfolio-image">
+                <img src="https://i.ibb.co.com/ksSrdF0S/portfolio-3-jpg.png" alt="Monitoring Lingkungan">
+            </div>
+            <div class="portfolio-content">
+                <h4>🌲 Survey Kehutanan & Lingkungan</h4>
+                <p>Monitoring deforestasi dan analisis tutupan lahan untuk proyek konservasi dan pengembangan berkelanjutan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h3>Layanan <span>Unggulan Kami</span></h3>
+    <div class="services">
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+            <h4>Pemetaan Drone</h4>
+            <p>Pemetaan udara resolusi ultra-tinggi menggunakan drone profesional dengan akurasi hingga 1cm GSD untuk hasil terbaik.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <h4>Pengolahan Data</h4>
+            <p>Pengolahan data pemetaan menjadi orthophoto, DSM, DTM, dan 3D model dengan software terkini dan akurat.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-pen-fancy"></i>
+            </div>
+            <h4>Digitasi & GIS</h4>
+            <p>Digitasi akurat dan analisis GIS untuk kebutuhan perencanaan, monitoring, dan pengambilan keputusan strategis.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-map"></i>
+            </div>
+            <h4>Layout Peta</h4>
+            <p>Desain layout peta profesional, informatif, dan siap cetak dengan presentasi visual terbaik untuk presentasi.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h3>Hubungi <span>Kami Sekarang</span></h3>
+    <div class="contact-wrapper">
+        <div class="contact-box">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div class="contact-item-content">
+                    <p>Telepon / WhatsApp</p>
+                    <span>+62 823-3439-9310</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="contact-item-content">
+                    <p>Alamat Kantor</p>
+                    <span>Jl. Sumpil 1 No. 26 B, Purwodadi<br>Blimbing, Kota Malang</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div class="contact-item-content">
+                    <p>Email</p>
+                    <span>ptgeonovasi@gmail.com</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <div class="contact-item-content">
+                    <p>Jam Operasional</p>
+                    <span>Senin - Jumat: 08:00 - 17:00</span>
+                </div>
+            </div>
+        </div>
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="contoh@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Nomor Telepon</label>
+                <input type="tel" id="phone" placeholder="+62 8xx xxxx xxxx" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" placeholder="Jelaskan kebutuhan Anda..." required></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; text-align: center; border: none;">Kirim Pesan</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-bottom">
+        <div class="footer-section">
+            <h5>Tentang Kami</h5>
+            <a href="#about">Tentang Perusahaan</a>
+            <a href="#services">Layanan Kami</a>
+            <a href="#portfolio">Portofolio</a>
+            <a href="#gallery">Galeri Proyek</a>
+        </div>
+        <div class="footer-section">
+            <h5>Layanan</h5>
+            <a href="#services">Pemetaan Drone</a>
+            <a href="#services">Pengolahan Data</a>
+            <a href="#services">GIS & Digitasi</a>
+            <a href="#services">Layout Peta</a>
+        </div>
+        <div class="footer-section">
+            <h5>Kontak & Lokasi</h5>
+            <a href="tel:+628233439310">📞 +62 823-3439-9310</a>
+            <a href="mailto:ptgeonovasi@gmail.com">✉️ ptgeonovasi@gmail.com</a>
+            <a href="#">📍 Kota Malang, Indonesia</a>
+        </div>
+    </div>
+    <p>&copy; 2026 PT GEONOVASI. All rights reserved.</p>
+    <p>Drone Mapping • Geospatial Technology • Innovation</p>
+</footer>
+
+<script>
+    // Smooth form submission
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Terima kasih! Pesan Anda telah dikirim. Kami akan menghubungi Anda segera.');
+        this.reset();
+    });
+
+    // Gallery lightbox
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const img = this.querySelector('img');
+            if(img.src) {
+                alert('Klik untuk melihat galeri penuh (fungsi dapat dikembangkan lebih lanjut)');
+            }
+        });
+    });
+</script>
+
+</body>
+
+</html>
